@@ -6,6 +6,9 @@
   <title>Skincare Iquitos — Vendedor de productos The Ordinary de confianza</title>
   <meta name="description" content="Skincare Iquitos: vendedor de productos The Ordinary 100% originales en Iquitos, Perú. Entrega hoy con stock limitado o reserva bajo pedido en 3 a 4 semanas con ahorro.">
   <meta name="theme-color" content="#111111">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='%23111111'/%3E%3Cg transform='translate(48.64,48.64) scale(0.62)' fill='%23FFFFFF'%3E%3Cpath d='M154 88A56 56 0 1 0 98 144A24 24 0 1 1 74 168H42A56 56 0 1 0 98 112A24 24 0 1 1 122 88H154Z'/%3E%3Cpath d='M198 32L211.86 56A16 16 0 1 1 184.14 56Z'/%3E%3Crect x='182' y='96' width='32' height='128'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
   <!-- Tipografía editorial clínica: Instrument Serif (display accent) + DM Sans + IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,11 +16,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
   <!-- =========================================================
-       META PIXEL (FACEBOOK / INSTAGRAM ADS)
-       Descomenta este bloque y reemplaza TU_PIXEL_ID por tu ID real.
-       La función trackMetaEvent() detectará fbq automáticamente.
+       META PIXEL (FACEBOOK / INSTAGRAM ADS) — ID: 2707521596328260
        ========================================================= -->
-  <!--
   <script>
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -27,14 +27,13 @@
     t.src=v;s=b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', 'TU_PIXEL_ID');
+    fbq('init', '2707521596328260');
     fbq('track', 'PageView');
   </script>
   <noscript>
     <img height="1" width="1" style="display:none"
-      src="https://www.facebook.com/tr?id=TU_PIXEL_ID&ev=PageView&noscript=1" alt="" />
+      src="https://www.facebook.com/tr?id=2707521596328260&ev=PageView&noscript=1" alt="" />
   </noscript>
-  -->
 
   <style>
     html, body {
@@ -160,8 +159,22 @@
 
     .brand {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      gap: 10px;
       text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      color: var(--text);
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
       min-width: 0;
     }
 
@@ -1568,8 +1581,15 @@
     <header class="site-header">
       <div class="container header-inner">
         <a href="#top" class="brand">
-          <span class="brand-name">Skincare Iquitos</span>
-          <span class="brand-sub">Vendedor de productos The Ordinary de confianza</span>
+          <svg class="brand-mark" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+            <path d="M 154 88 A 56 56 0 1 0 98 144 A 24 24 0 1 1 74 168 H 42 A 56 56 0 1 0 98 112 A 24 24 0 1 1 122 88 H 154 Z"/>
+            <path d="M 198 32 L 211.86 56 A 16 16 0 1 1 184.14 56 Z"/>
+            <rect x="182" y="96" width="32" height="128"/>
+          </svg>
+          <span class="brand-copy">
+            <span class="brand-name">Skincare Iquitos</span>
+            <span class="brand-sub">Vendedor de productos The Ordinary de confianza</span>
+          </span>
         </a>
         <button type="button" class="bag-btn" id="headerBagBtn" aria-label="Abrir pedido actual">
           <span>Bolsa</span>
