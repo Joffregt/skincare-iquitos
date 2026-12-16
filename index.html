@@ -2326,7 +2326,7 @@
 
     function loadCart() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = sessionStorage.getItem(STORAGE_KEY);
         if (!raw) return {};
         const parsed = JSON.parse(raw);
         if (!parsed || typeof parsed !== "object") return {};
@@ -2346,10 +2346,21 @@
 
     function saveCart() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.carrito));
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state.carrito));
       } catch (e) {
-        // Ignorar si el navegador bloquea almacenamiento local
+        // Ignorar si el navegador bloquea almacenamiento de sesión
       }
+    }
+
+    function clearCart() {
+      state.carrito = {};
+      try {
+        sessionStorage.removeItem(STORAGE_KEY);
+      } catch (e) {
+        // Ignorar si el navegador bloquea almacenamiento de sesión
+      }
+      renderCatalog();
+      updateCartUI();
     }
 
     function escapeHtml(str) {
@@ -2776,7 +2787,13 @@
         </div>
       `;
 
-      dom.drawerBody.innerHTML = itemsHtml + formHtml;
+      const clearBarHtml = `
+        <div style="display:flex; justify-content:flex-end; margin-bottom:-6px;">
+          <button type="button" class="cart-item-remove" data-cart-action="clear">Vaciar bolsa</button>
+        </div>
+      `;
+
+      dom.drawerBody.innerHTML = clearBarHtml + itemsHtml + formHtml;
       attachImageFallbacks(dom.drawerBody);
     }
 
@@ -2974,6 +2991,9 @@
           saveCart();
           renderCatalog();
           updateCartUI();
+        } else if (action === "clear") {
+          clearCart();
+          showToast("Bolsa vaciada");
         }
         return;
       }
@@ -3027,6 +3047,9 @@
 
       const msg = buildOrderWhatsAppMessage(summary);
       window.open(buildWaUrl(msg), "_blank", "noopener");
+      clearCart();
+      closeDrawer();
+      showToast("Pedido listo en WhatsApp");
     });
 
     dom.quoteWaBtn.href = buildWaUrl(
@@ -3059,6 +3082,7 @@
     /* =========================================================================
        INICIALIZACIÓN
        ========================================================================= */
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
     updateModalityCounts();
     renderGoalChips();
     renderCatalog();
